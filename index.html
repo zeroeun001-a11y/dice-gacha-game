@@ -3,238 +3,116 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>트윈 다이스 가챠 | 두 주사위 확률 뽑기 게임</title>
+  <title>데구르르 두 주사위 놀이</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="bg-aurora" aria-hidden="true"></div>
+  <div class="sky-bg" aria-hidden="true"></div>
 
-  <div class="app-shell">
-    <!-- 상단 헤더 -->
-    <header class="top-bar glass-card">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">🎲</div>
+  <div class="app-wrap">
+    <!-- 상단 바 -->
+    <header class="top-bar card">
+      <div class="title-group">
+        <span class="title-emoji" aria-hidden="true">🎲</span>
         <div>
-          <h1>트윈 다이스 가챠</h1>
-          <p class="subtitle">두 개의 3D 주사위가 만드는 36가지 운명의 확률</p>
+          <h1>데구르르 두 주사위 놀이</h1>
+          <p class="subtitle">주사위 두 개를 굴려서 숫자를 더해보고 귀여운 스티커도 모아보세요!</p>
         </div>
       </div>
 
-      <div class="hud-group">
-        <div class="stat-pill coin-pill" title="보유 골드">
-          <span class="pill-label">보유 코인</span>
-          <strong id="hud-coins">1,000 G</strong>
+      <div class="top-controls">
+        <div class="count-badge">
+          굴린 횟수 <strong id="total-rolls">0</strong>번
         </div>
-        <div class="stat-pill score-pill" title="누적 점수">
-          <span class="pill-label">점수</span>
-          <strong id="hud-score">0 PTS</strong>
-        </div>
-        <div class="stat-pill rolls-pill" title="총 굴림 횟수">
-          <span class="pill-label">총 굴림</span>
-          <strong id="hud-rolls">0회</strong>
-        </div>
-
-        <div class="header-actions">
-          <button id="btn-pity-toggle" class="chip-btn active" type="button" title="10회 연속 SSR 이상 미획득 시 확정 더블 보정">
-            ✨ 천장 모드: ON
-          </button>
-          <button id="btn-sound-toggle" class="chip-btn active" type="button" title="효과음 켜기/끄기">
-            🔊 사운드 ON
-          </button>
-          <button id="btn-reset" class="chip-btn danger" type="button" title="저장된 게임 기록 초기화">
-            ↺ 초기화
-          </button>
-        </div>
+        <button id="btn-sound" class="pill-btn active" type="button">🔊 소리 켜짐</button>
+        <button id="btn-reset" class="pill-btn reset" type="button">↺ 처음부터</button>
       </div>
     </header>
 
-    <!-- 메인 컨텐츠 -->
-    <main class="main-grid">
-      <!-- 왼쪽: 주사위 스테이지 & 뽑기 컨트롤 -->
-      <section class="stage-column">
-        <div id="dice-arena" class="glass-card dice-arena">
-          <div class="arena-header">
-            <div class="dice-legend">
-              <span class="legend-dot solar"></span> 태양 주사위
-              <span class="legend-sep">×</span>
-              <span class="legend-dot lunar"></span> 달 주사위
-            </div>
-            <div id="pity-badge" class="pity-badge">
-              천장 게이지 <strong id="pity-count">0</strong> / 10
-            </div>
-          </div>
-
-          <div class="pity-bar-wrap" aria-label="천장 진행도">
-            <div id="pity-bar-fill" class="pity-bar-fill" style="width: 0%"></div>
-          </div>
-
-          <!-- 3D 주사위 영역 -->
-          <div class="dice-stage">
-            <div class="die-wrapper">
-              <div class="scene">
-                <div id="die-1" class="cube solar-die" data-face="1">
-                  <div class="face face-1" data-pips="1"></div>
-                  <div class="face face-2" data-pips="2"></div>
-                  <div class="face face-3" data-pips="3"></div>
-                  <div class="face face-4" data-pips="4"></div>
-                  <div class="face face-5" data-pips="5"></div>
-                  <div class="face face-6" data-pips="6"></div>
-                </div>
+    <!-- 메인 놀이 공간 -->
+    <main class="main-layout">
+      <!-- 주사위 무대 -->
+      <section class="card stage-card">
+        <div class="dice-playground">
+          <div class="die-box">
+            <div class="scene">
+              <div id="die-1" class="cube red-die">
+                <div class="face face-1" data-pips="1"></div>
+                <div class="face face-2" data-pips="2"></div>
+                <div class="face face-3" data-pips="3"></div>
+                <div class="face face-4" data-pips="4"></div>
+                <div class="face face-5" data-pips="5"></div>
+                <div class="face face-6" data-pips="6"></div>
               </div>
-              <span class="die-caption">태양 (<span id="die-1-val">1</span>)</span>
             </div>
+            <span class="die-label red-label">빨강 주사위: <strong id="die-1-val">1</strong></span>
+          </div>
 
-            <div class="roll-connector">
-              <span class="plus-sign">+</span>
-              <div id="sum-badge" class="sum-badge">합계 2</div>
-              <div id="double-badge" class="double-badge hidden">DOUBLE!</div>
-            </div>
+          <div class="math-symbol" aria-hidden="true">+</div>
 
-            <div class="die-wrapper">
-              <div class="scene">
-                <div id="die-2" class="cube lunar-die" data-face="1">
-                  <div class="face face-1" data-pips="1"></div>
-                  <div class="face face-2" data-pips="2"></div>
-                  <div class="face face-3" data-pips="3"></div>
-                  <div class="face face-4" data-pips="4"></div>
-                  <div class="face face-5" data-pips="5"></div>
-                  <div class="face face-6" data-pips="6"></div>
-                </div>
+          <div class="die-box">
+            <div class="scene">
+              <div id="die-2" class="cube blue-die">
+                <div class="face face-1" data-pips="1"></div>
+                <div class="face face-2" data-pips="2"></div>
+                <div class="face face-3" data-pips="3"></div>
+                <div class="face face-4" data-pips="4"></div>
+                <div class="face face-5" data-pips="5"></div>
+                <div class="face face-6" data-pips="6"></div>
               </div>
-              <span class="die-caption">달 (<span id="die-2-val">1</span>)</span>
             </div>
-          </div>
-
-          <!-- 뽑기 결과 카드 -->
-          <div id="result-card" class="result-card empty">
-            <div class="result-empty-msg">
-              주사위를 굴려 운명의 유물을 뽑아보세요!
-            </div>
-          </div>
-
-          <!-- 다연차 결과 트레이 -->
-          <div id="batch-tray" class="batch-tray hidden" aria-live="polite">
-            <div class="batch-tray-head">
-              <span id="batch-summary-title">10연 뽑기 결과</span>
-              <span id="batch-summary-reward" class="batch-reward-total"></span>
-            </div>
-            <div id="batch-grid" class="batch-grid"></div>
-          </div>
-
-          <!-- 액션 버튼 -->
-          <div class="roll-controls">
-            <button id="btn-roll-1" class="roll-btn primary" type="button">
-              <span class="btn-title">🎲 1회 굴리기</span>
-              <span class="btn-cost">100 G</span>
-            </button>
-            <button id="btn-roll-5" class="roll-btn secondary" type="button">
-              <span class="btn-title">✨ 5연 굴리기</span>
-              <span class="btn-cost">450 G <em>10%↓</em></span>
-            </button>
-            <button id="btn-roll-10" class="roll-btn mythic" type="button">
-              <span class="btn-title">🌟 10연 굴리기</span>
-              <span class="btn-cost">900 G <em>10%↓</em></span>
-            </button>
-          </div>
-
-          <div class="grant-row">
-            <span id="status-hint" class="status-hint">
-              💡 팁: 1+1, 6+6은 최고 등급 UR! 합 7은 럭키 세븐 SR입니다.
-            </span>
-            <button id="btn-grant" class="grant-btn" type="button">
-              💰 긴급 지원금 (+500 G)
-            </button>
+            <span class="die-label blue-label">파랑 주사위: <strong id="die-2-val">1</strong></span>
           </div>
         </div>
+
+        <!-- 덧셈 결과 박스 -->
+        <div id="equation-box" class="equation-box">
+          <span class="eq-num red" id="eq-d1">1</span>
+          <span class="eq-op">+</span>
+          <span class="eq-num blue" id="eq-d2">1</span>
+          <span class="eq-op">=</span>
+          <span class="eq-sum" id="eq-sum">2</span>
+        </div>
+
+        <div id="fun-message" class="fun-message">
+          아래 버튼을 눌러 주사위를 굴려보세요! (스페이스바도 돼요!)
+        </div>
+
+        <div id="sticker-gift" class="sticker-gift hidden">
+          <span id="gift-icon" class="gift-icon">🐶</span>
+          <div class="gift-text">
+            <strong id="gift-title">강아지 스티커를 받았어요!</strong>
+            <span id="gift-sub" class="gift-sub">스티커판에 붙였어요</span>
+          </div>
+        </div>
+
+        <button id="btn-roll" class="big-roll-btn" type="button">
+          🎲 주사위 굴리기!
+        </button>
       </section>
 
-      <!-- 오른쪽: 확률 매트릭스 / 도감 / 기록 탭 -->
-      <section class="panel-column glass-card">
-        <nav class="tab-nav" role="tablist">
-          <button class="tab-btn active" data-tab="tab-prob" type="button" role="tab" aria-selected="true">
-            📊 확률 &amp; 매트릭스
+      <!-- 오른쪽: 스티커판 & 최근 기록 -->
+      <section class="card side-card">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="panel-stickers" type="button" role="tab" aria-selected="true">
+            ⭐ 스티커판 (<span id="sticker-count">0</span>/18)
           </button>
-          <button class="tab-btn" data-tab="tab-dex" type="button" role="tab" aria-selected="false">
-            🏆 유물 도감 <span id="dex-progress-pill" class="tab-badge">0/30</span>
+          <button class="tab-btn" data-tab="panel-history" type="button" role="tab" aria-selected="false">
+            📝 나온 숫자 기록
           </button>
-          <button class="tab-btn" data-tab="tab-history" type="button" role="tab" aria-selected="false">
-            📜 뽑기 기록
-          </button>
-        </nav>
-
-        <!-- TAB 1: 확률 & 6x6 매트릭스 -->
-        <div id="tab-prob" class="tab-panel active">
-          <div class="panel-section">
-            <h2 class="section-title">등급별 확률표 (이론 vs 실제)</h2>
-            <div id="tier-prob-list" class="tier-prob-list"></div>
-          </div>
-
-          <div class="panel-section">
-            <div class="section-head-row">
-              <h2 class="section-title">6×6 주사위 확률 매트릭스</h2>
-              <span class="section-sub">행: 태양 주사위 / 열: 달 주사위</span>
-            </div>
-            <div id="matrix-grid" class="matrix-grid" aria-label="6x6 주사위 확률표"></div>
-          </div>
-
-          <div class="panel-section">
-            <div class="section-head-row">
-              <h2 class="section-title">주사위 합계 분포 (2 ~ 12)</h2>
-              <span class="section-sub">실제 누적 횟수</span>
-            </div>
-            <div id="sum-chart" class="sum-chart"></div>
-          </div>
         </div>
 
-        <!-- TAB 2: 도감 -->
-        <div id="tab-dex" class="tab-panel">
-          <div class="panel-section">
-            <div class="dex-summary-bars">
-              <div class="dex-meter">
-                <div class="dex-meter-head">
-                  <span>유물 도감 완성도</span>
-                  <strong id="relic-dex-count">0 / 30</strong>
-                </div>
-                <div class="meter-track"><div id="relic-dex-bar" class="meter-fill"></div></div>
-              </div>
-              <div class="dex-meter">
-                <div class="dex-meter-head">
-                  <span>주사위 조합 도감</span>
-                  <strong id="pair-dex-count">0 / 21</strong>
-                </div>
-                <div class="meter-track"><div id="pair-dex-bar" class="meter-fill alt"></div></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="panel-section">
-            <div class="dex-filters" id="dex-filters">
-              <button class="filter-btn active" data-tier="ALL" type="button">전체</button>
-              <button class="filter-btn" data-tier="UR" type="button">UR</button>
-              <button class="filter-btn" data-tier="SSR" type="button">SSR</button>
-              <button class="filter-btn" data-tier="SR" type="button">SR</button>
-              <button class="filter-btn" data-tier="R" type="button">R</button>
-              <button class="filter-btn" data-tier="N" type="button">N</button>
-            </div>
-            <div id="relic-grid" class="relic-grid"></div>
-          </div>
-
-          <div class="panel-section">
-            <h2 class="section-title">21종 주사위 눈금 조합 (순서 무관)</h2>
-            <div id="pair-grid" class="pair-grid"></div>
-          </div>
+        <!-- 스티커판 -->
+        <div id="panel-stickers" class="tab-panel active">
+          <p class="panel-desc">주사위를 굴릴 때마다 귀여운 스티커를 하나씩 선물로 받아요!</p>
+          <div id="sticker-grid" class="sticker-grid"></div>
         </div>
 
-        <!-- TAB 3: 뽑기 기록 -->
-        <div id="tab-history" class="tab-panel">
-          <div class="panel-section">
-            <div class="section-head-row">
-              <h2 class="section-title">최근 뽑기 기록 (최대 60건)</h2>
-              <span class="section-sub" id="history-count-label">0건</span>
-            </div>
-            <div id="history-list" class="history-list">
-              <div class="empty-history">아직 굴린 기록이 없습니다.</div>
-            </div>
+        <!-- 기록 -->
+        <div id="panel-history" class="tab-panel">
+          <p class="panel-desc">방금 굴린 주사위 숫자들을 모아봤어요.</p>
+          <div id="history-list" class="history-list">
+            <div class="empty-msg">아직 주사위를 굴리지 않았어요!</div>
           </div>
         </div>
       </section>
